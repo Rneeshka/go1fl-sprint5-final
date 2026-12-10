@@ -24,8 +24,11 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return errors.New("некорректные входные данные")
 	}
 	steps, err := strconv.Atoi(parts[0])
-	if err != nil || steps <= 0 {
-		return errors.New("некорректные входные данные")
+	if err != nil {
+		return fmt.Errorf("invalid steps: %w", err)
+	}
+	if steps <= 0 {
+		return fmt.Errorf("steps must be greater than 0")
 	}
 	duration, err := time.ParseDuration(parts[1])
 	if err != nil || duration <= 0 {
